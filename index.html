@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko APK - Order via WhatsApp</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      color: #667eea;
+      text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      animation: fadeInDown 0.8s ease-out;
+    }
+    
+    header h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    header p {
+      font-size: 16px;
+      color: #666;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      animation: slideInUp 0.6s ease-out backwards;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+      transition: left 0.5s;
+    }
+    
+    .card:hover::before {
+      left: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+    }
+    
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.25s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+    .card:nth-child(6) { animation-delay: 0.35s; }
+    
+    .logo-container {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+    }
+    
+    .logo-container::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background: inherit;
+      filter: blur(10px);
+      opacity: 0.5;
+      z-index: -1;
+    }
+    
+    .logo {
+      font-size: 38px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+    
+    .card h3 {
+      margin: 0 0 12px;
+      color: #667eea;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .price {
+      font-weight: bold;
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #764ba2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 14px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      animation: pulse 0.5s ease-in-out;
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    footer {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 14px;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      animation: fadeInDown 1s ease-out;
+    }
+    
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      animation: float 3s ease-in-out infinite;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 { font-size: 24px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+      .card { padding: 20px; }
+      .logo-container { width: 60px; height: 60px; }
+      .logo { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Toko APK Premium</h1>
+    <p>Pilih produk dan klik "Order via WhatsApp" untuk pesan otomatis</p>
+  </header>
+
+  <div class="container">
+    <div id="produk-list" class="grid"></div>
+  </div>
+
+  <div class="whatsapp-float" onclick="contactWA()">💬</div>
+
+  <footer>
+    &copy; 2025 Toko APK Premium - Semua transaksi via WhatsApp
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = '6281234567890';
+    
+    const logoMap = {
+      'GTC': '🎮',
+      'YT': '📺',
+      'Netflix': '🎬',
+      'Disney': '🏰',
+      'Remini': '📸',
+      'ChatGPT': '🤖',
+      'HBO': '🎭',
+      'Canva': '🎨',
+      'Viu': '📱'
+    };
+    
+    function getLogo(nama) {
+      for (let key in logoMap) {
+        if (nama.includes(key)) return logoMap[key];
+      }
+      return '⭐';
+    }
+    
+    const produkList = [
+      {nama:'GTC', harga:'11.5k'},
+      {nama:'YT Family', harga:'5.5k'},
+      {nama:'YT Individual Plan', harga:'8.5k'},
+      {nama:'YT Family Head', harga:'9.5k'},
+      {nama:'Jaspay YT', harga:'5.5k'},
+      {nama:'YT Mixplan 3B', harga:'13.5k'},
+      {nama:'YT Mixplan 4B', harga:'20.5k'},
+      {nama:'Netflix 1U 7D', harga:'13.5k'},
+      {nama:'Netflix 1U 1B', harga:'26.5k'},
+      {nama:'Netflix 2U 1B', harga:'16.5k'},
+      {nama:'Netflix Semi Private', harga:'35.5k'},
+      {nama:'Netflix Private', harga:'123.5k'},
+      {nama:'Disney+ Sharing 6U 7D', harga:'10.5k'},
+      {nama:'Disney+ Sharing 6U 1B', harga:'13.5k'},
+      {nama:'Remini Web 1B', harga:'12k'},
+      {nama:'ChatGPT Invite', harga:'28.5k'},
+      {nama:'ChatGPT Head', harga:'38.5k'},
+      {nama:'HBO Sharing 8U', harga:'18.5k'},
+      {nama:'Canva 1B', harga:'4k'},
+      {nama:'Canva 3B', harga:'5.5k'},
+      {nama:'Canva 6B', harga:'6.5k'},
+      {nama:'Canva 1 Tahun', harga:'8.5k'},
+      {nama:'Canva Head Owner (Full Garansi)', harga:'13.5k'},
+      {nama:'Canva Head Owner (No Garansi)', harga:'11.5k'},
+      {nama:'Viu 1B', harga:'4.5k'},
+      {nama:'Viu 3B', harga:'5.5k'},
+      {nama:'Viu 6B', harga:'7.5k'},
+      {nama:'Viu 1 Tahun', harga:'8.5k'},
+      {nama:'Viu Premium+', harga:'16.5k'}
+    ];
+
+    const container = document.getElementById('produk-list');
+    produkList.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      const logo = getLogo(p.nama);
+      div.innerHTML = `
+        <div class="logo-container">
+          <div class="logo">${logo}</div>
+        </div>
+        <h3>${p.nama}</h3>
+        <div class="price">${p.harga}</div>
+        <button class="btn" onclick="order('${p.nama}','${p.harga}')">Order via WhatsApp</button>
+      `;
+      container.appendChild(div);
+    });
+
+    function order(nama, harga){
+      const pesan = encodeURIComponent(`Halo, saya mau order ${nama} - ${p.harga}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${pesan}`, '_blank');
+    }
+    
+    function contactWA(){
+      const pesan = encodeURIComponent(`Halo, saya ingin bertanya tentang produk APK Premium`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${pesan}`, '_blank');
+    }
+  </script>
+</body>
+</html>
